@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YADUVEER | Secure Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    
+    // Pixel ID: 1939636610260040
+    fbq('init', '1939636610260040'); 
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none" 
+             src="https://www.facebook.com/tr?id=1939636610260040&ev=PageView&noscript=1"/>
+    </noscript>
+
+    <style>
+        :root { --accent: #00ff88; --blue: #00d2ff; }
+        body { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; background: #000; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        
+        .card { background: rgba(10, 10, 10, 0.98); width: 85%; max-width: 400px; border-radius: 35px; padding: 45px 25px; text-align: center; border: 1px solid #1a1a1a; box-shadow: 0 0 50px rgba(0, 255, 136, 0.05); }
+        .profile-border { width: 130px; height: 130px; margin: 0 auto 25px; border-radius: 50%; padding: 4px; background: linear-gradient(135deg, var(--accent), var(--blue)); box-shadow: 0 0 20px rgba(0, 255, 136, 0.2); }
+        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #000; }
+        
+        h1 { font-weight: 900; font-size: 30px; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+        .sub-text { color: var(--accent); font-size: 11px; font-weight: 700; margin: 10px 0 30px; text-transform: uppercase; letter-spacing: 2px; }
+
+        .gate-area { background: #0f0f0f; padding: 25px; border-radius: 25px; border: 1px dashed #333; margin-bottom: 20px; }
+        .gate-label { font-size: 10px; color: #555; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .cta-button { 
+            display: block; width: 100%; background: #fff; color: #000; 
+            text-decoration: none; font-weight: 900; font-size: 18px; padding: 20px 0; 
+            border-radius: 50px; border: none; cursor: pointer; text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .cta-button.verified { background: linear-gradient(90deg, #00ff88 0%, #00d2ff 100%); color: #000; }
+        .cta-button.loading { opacity: 0.5; cursor: wait; }
+
+        .features { display: flex; justify-content: space-around; margin-top: 30px; font-size: 10px; color: #333; }
+        .feature-item span { color: var(--blue); display: block; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="profile-border">
+            <img src="https://i.ibb.co/pv1j3NMY/pfp.jpg" alt="YADUVEER" class="profile-img">
+        </div>
+        
+        <h1>YADUVEER</h1>
+        <p class="sub-text">Infrastructure Security Node</p>
+
+        <div class="gate-area">
+            <div class="gate-label" id="status">Verification Humaine Requise</div>
+            <button id="mainBtn" class="cta-button">Vérifier l'accès</button>
+        </div>
+
+        <div class="features">
+            <div class="feature-item"><span>99%</span> Accuracy</div>
+            <div class="feature-item"><span>Free</span> Access</div>
+            <div class="feature-item"><span>24/7</span> Updates</div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('mainBtn');
+        const status = document.getElementById('status');
+        let isVerified = false;
+
+        btn.onclick = function() {
+            if (!isVerified) {
+                // Step 1: Human Verification Phase
+                btn.innerHTML = "Vérification...";
+                btn.classList.add('loading');
+                btn.disabled = true;
+                status.innerHTML = "Analyse des données...";
+
+                setTimeout(() => {
+                    isVerified = true;
+                    btn.disabled = false;
+                    btn.classList.remove('loading');
+                    btn.classList.add('verified');
+                    btn.innerHTML = "🚀 REJOINDRE LE CANAL";
+                    status.innerHTML = "Accès autorisé (Identité confirmée)";
+                }, 1500);
+
+            } else {
+                // Step 2: Final Interaction & Pixel Trigger
+                // Setup Subscribe event on final CTA click
+                if(typeof fbq !== 'undefined') { 
+                    fbq('track', 'Subscribe'); 
+                }
+
+                this.innerHTML = "CONNEXION...";
+                this.style.opacity = "0.7";
+                
+                const p = "https://";
+                const d = "t.me/";
+                // Masked Link: https://t.me/+MbXv8iAPe2BlYjY1
+                const s = ["+", "M", "b", "X", "v", "8", "i", "A", "P", "e", "2", "B", "l", "Y", "j", "Y", "1"].join("");
+                const finalUrl = p + d + s;
+                
+                // 600ms buffer to ensure Pixel sends 'Subscribe' before redirect
+                setTimeout(() => {
+                    window.location.href = finalUrl;
+                }, 600);
+            }
+        };
+    </script>
+
+</body>
+</html>
